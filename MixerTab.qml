@@ -44,7 +44,7 @@ PanelTab {
         return out;
     }
     readonly property var defaultSink: (root.audioApi && root.audioApi.sink) ? root.audioApi.sink : (root.sinks.length > 0 ? root.sinks[0] : null)
-    readonly property bool canRoute: root.canExec && root.main !== null && root.main.routeAvailable === true && root.sinks.length > 1
+    readonly property bool canRoute: root.canExec && root.main !== null && root.main.pactlMissing !== true && root.main.routeAvailable === true && root.sinks.length > 1
     readonly property var groups: root.buildGroups()
     readonly property int totalStreams: root.apps.length
     readonly property int totalGroups: root.groups.length
@@ -364,15 +364,27 @@ PanelTab {
     }
 
     function refreshRoutes() {
-        if (root.main && root.main.canExec === true) root.main.refreshRoutes(null);
+        if (!root.canExec || !root.main || root.main.canExec !== true) return;
+        if (root.main.pactlMissing === true) return;
+        if (root.apps.length === 0 || root.sinks.length <= 1) return;
+        root.main.refreshRoutes(null);
     }
 
     onActiveChanged: {
+        if (root.main) root.main.clearRouteError();
         if (root.active) root.refreshRoutes();
     }
 
+    onCanExecChanged: {
+        if (!root.canExec && root.main) root.main.clearRouteError();
+    }
+
     onAppsChanged: {
-        if (root.active) routeDebounce.restart();
+        if (root.active && root.apps.length > 0 && root.sinks.length > 1 && root.main && root.main.pactlMissing !== true) routeDebounce.restart();
+    }
+
+    onSinksChanged: {
+        if (root.active) root.refreshRoutes();
     }
 
     Timer {
@@ -386,7 +398,13 @@ PanelTab {
         id: routeSyncTimer
         interval: 1500
         repeat: true
-        running: root.active && root.hasAudioPermission && root.canExec
+        running: root.active
+            && root.hasAudioPermission
+            && root.canExec
+            && root.apps.length > 0
+            && root.sinks.length > 1
+            && root.main !== null
+            && root.main.pactlMissing !== true
         onTriggered: root.refreshRoutes()
     }
 
@@ -514,20 +532,12 @@ PanelTab {
                         }
                         return true;
                     }
-                    readonly property bool hovered: cardHover.hovered
                     readonly property int groupVol: root.groupVolume(group)
 
                     width: appList.width
                     height: cardColumn.implicitHeight + root.s(24)
                     radius: Math.min(ThemeBackend.borderRadius, root.s(24))
-                    color: cardGlass.active
-                        ? "transparent"
-                        : (hovered ? ThemeBackend.surface1 : ThemeBackend.surface0)
-                    Behavior on color { ColorAnimation { duration: 220 } }
-
-                    HoverHandler {
-                        id: cardHover
-                    }
+                    color: cardGlass.active ? "transparent" : ThemeBackend.surface0
 
                     GlassFill {
                         id: cardGlass

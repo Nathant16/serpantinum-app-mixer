@@ -1,5 +1,5 @@
 {
-  "name": "App Mixer",
+  "name": "App mixer",
   "description": "Per-app volume mixer in the native volume popup: grouped apps, sliders up to 150%, mute and output routing.",
   "mixer_tab": "Mixer",
   "set_allow_boost": "Allow volume above 100%",

@@ -14,12 +14,13 @@ PluginMain {
     property bool routesLoading: false
     property bool routeAvailable: false
     property bool routeBusy: false
+    property bool pactlMissing: false
     property int routeRevision: 0
     property var streamSinks: ({})
     property string routeError: ""
 
     function refreshRoutes(cb) {
-        if (!root.canExec) {
+        if (!root.canExec || root.pactlMissing) {
             root.routeAvailable = false;
             if (cb) cb(false);
             return;
@@ -32,10 +33,12 @@ PluginMain {
         root.plugin.exec(["pactl", "--format=json", "list", "sink-inputs"], function(code, out, err) {
             root.routesLoading = false;
             if (code !== 0) {
+                if (code === -1) root.pactlMissing = true;
                 root.routeAvailable = false;
                 if (cb) cb(false);
                 return;
             }
+            root.pactlMissing = false;
             try {
                 let list = JSON.parse(String(out || "").trim());
                 if (!Array.isArray(list)) {
@@ -70,11 +73,17 @@ PluginMain {
             if (cb) cb(false);
             return;
         }
+        if (root.pactlMissing) {
+            root.routeError = "pactl is not installed";
+            if (cb) cb(false);
+            return;
+        }
         root.routeBusy = true;
         root.routeError = "";
         root.plugin.exec(["pactl", "move-sink-input", String(serial), String(sink)], function(code, out, err) {
             root.routeBusy = false;
             if (code !== 0) {
+                if (code === -1) root.pactlMissing = true;
                 root.routeError = String(err || out || "move failed").trim().slice(0, 160);
                 if (root.plugin && root.plugin.log) root.plugin.log.warn("Could not move audio stream: " + root.routeError);
                 if (cb) cb(false);

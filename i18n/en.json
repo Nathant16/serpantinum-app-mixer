@@ -1,0 +1,21 @@
+{
+  "name": "App Mixer",
+  "description": "Per-app volume mixer in the native volume popup: grouped apps, sliders up to 150%, mute and output routing.",
+  "mixer_tab": "Mixer",
+  "set_allow_boost": "Allow volume above 100%",
+  "set_show_details": "Show stream details",
+  "set_separate_streams": "Separate controls for each stream",
+  "mixer.summary": "{apps} apps • {streams} streams",
+  "mixer.streams_count": "{n} streams",
+  "mixer.mute_all": "Mute all",
+  "mixer.unmute_all": "Unmute all",
+  "mixer.no_apps": "No apps playing audio",
+  "mixer.no_apps_desc": "Start playing audio in an app and it will appear here.",
+  "mixer.permission_title": "Audio permission required",
+  "mixer.permission_desc": "Allow the audio permission for App Mixer to list apps and change their volume.",
+  "mixer.output": "Output: {sink}",
+  "mixer.output_multiple": "Outputs: {n}",
+  "mixer.output_unknown": "Unknown output",
+  "mixer.route_failed": "Could not move the stream to another output.",
+  "mixer.stream_fallback": "Audio stream"
+}

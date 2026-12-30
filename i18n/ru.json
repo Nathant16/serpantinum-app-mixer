@@ -1,0 +1,21 @@
+{
+  "name": "App Mixer",
+  "description": "Микшер громкости приложений во встроенном окне громкости: группировка приложений, ползунки до 150%, mute и выбор вывода.",
+  "mixer_tab": "Микшер",
+  "set_allow_boost": "Разрешить громкость выше 100%",
+  "set_show_details": "Показывать детали потоков",
+  "set_separate_streams": "Раздельная настройка каждого потока",
+  "mixer.summary": "Приложений: {apps} • потоков: {streams}",
+  "mixer.streams_count": "Потоков: {n}",
+  "mixer.mute_all": "Заглушить все",
+  "mixer.unmute_all": "Включить все",
+  "mixer.no_apps": "Нет приложений со звуком",
+  "mixer.no_apps_desc": "Запустите воспроизведение в приложении, и оно появится здесь.",
+  "mixer.permission_title": "Нужно право audio",
+  "mixer.permission_desc": "Разрешите право audio для App Mixer, чтобы видеть приложения и менять их громкость.",
+  "mixer.output": "Вывод: {sink}",
+  "mixer.output_multiple": "Выводов: {n}",
+  "mixer.output_unknown": "Неизвестный вывод",
+  "mixer.route_failed": "Не удалось перевести поток на другой вывод.",
+  "mixer.stream_fallback": "Аудиопоток"
+}
